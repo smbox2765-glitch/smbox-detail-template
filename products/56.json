@@ -78,25 +78,87 @@
   ],
   "gallery": [
     {
-      "title": "자석박스",
-      "desc": "1번 ~ 6번",
+      "title": "1번 (골프공 9구)",
+      "desc": "135 × 140 × 53 mm",
       "images": [
-        "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/data/imagesfile/_quick/2023/10/06/2d45093ae0e8aea_16965516878437781564.jpg",
-        "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/data/imagesfile/_quick/2023/10/06/2d45093ae0e8aea_16965516939427830603.jpg",
+        "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/data/imagesfile/_quick/2023/10/06/2d45093ae0e8aea_16965514341774356364.jpg",
+        "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/data/imagesfile/_quick/2023/10/06/2d45093ae0e8aea_1696551428533538624.jpg",
+        "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/data/imagesfile/_quick/2023/10/06/2d45093ae0e8aea_16965516878437781564.jpg"
+      ],
+      "parts": {
+        "image": "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/data/imagesfile/_quick/2023/10/06/2d45093ae0e8aea_16965514452244998895.jpg",
+        "text": "박스 (펼친 모습)"
+      }
+    },
+    {
+      "title": "2번 (골프공 12구)",
+      "desc": "175 × 135 × 50 mm",
+      "images": [
         "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/data/imagesfile/_quick/2023/10/06/2d45093ae0e8aea_16965516983994504809.jpg",
-        "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/product/extra/big/20250530/d8ec56d30271bd39e52a9288ab2ebca2.jpg",
-        "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/product/extra/big/20250530/ee066feacd73815ebe0ca7d40e8ac06f.jpg",
-        "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/product/extra/big/20250530/e7159b36331882dc5bbba6f243f8c0e3.jpg",
-        "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/data/imagesfile/_quick/2023/10/06/2d45093ae0e8aea_16965514229161473078.jpg",
+        "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/data/imagesfile/_quick/2023/10/06/2d45093ae0e8aea_16965516939427830603.jpg",
+        "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/data/imagesfile/_quick/2023/10/06/2d45093ae0e8aea_16965517149809852675.jpg"
+      ],
+      "parts": {
+        "image": "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/data/imagesfile/_quick/2023/10/06/2d45093ae0e8aea_1696551703112398250.jpg",
+        "text": "박스 (펼친 모습)"
+      }
+    },
+    {
+      "title": "3번",
+      "desc": "220 × 160 × 65 mm",
+      "images": [
+        "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/data/imagesfile/_quick/2023/10/06/2d45093ae0e8aea_16965517197627173545.jpg",
+        "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/data/imagesfile/_quick/2023/10/06/2d45093ae0e8aea_16965517297694956579.jpg"
+      ],
+      "parts": {
+        "image": "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/data/imagesfile/_quick/2023/10/06/2d45093ae0e8aea_16965517250488631726.jpg",
+        "text": "박스 (펼친 모습)"
+      }
+    },
+    {
+      "title": "4번",
+      "desc": "300 × 220 × 65 mm",
+      "images": [
         "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/data/imagesfile/_quick/2023/10/06/2d45093ae0e8aea_16965517333281935801.jpg",
+        "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/data/imagesfile/_quick/2023/10/06/2d45093ae0e8aea_16965517437177140709.jpg"
+      ],
+      "parts": {
+        "image": "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/data/imagesfile/_quick/2023/10/06/2d45093ae0e8aea_16965517376696621163.jpg",
+        "text": "박스 (펼친 모습)"
+      }
+    },
+    {
+      "title": "5번",
+      "desc": "310 × 265 × 55 mm",
+      "images": [
+        "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/data/imagesfile/_quick/2023/10/06/2d45093ae0e8aea_16965517506303543323.jpg",
+        "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/upload/NNEditor/20251119/f35c363b8402b2d056d7136b4f52dff2.jpg"
+      ],
+      "parts": {
+        "image": "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/data/imagesfile/_quick/2023/10/06/2d45093ae0e8aea_16965517554988417974.jpg",
+        "text": "박스 (펼친 모습)"
+      }
+    },
+    {
+      "title": "6번",
+      "desc": "165 × 127 × 45 mm",
+      "images": [
+        "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/upload/NNEditor/20251119/2610737506971024f8ad2fe1006e55ab.jpg"
+      ],
+      "parts": {
+        "image": "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/upload/NNEditor/20251119/bacd6b71b4621a0f93fb03b1d7b14c9a.jpg",
+        "text": "박스 (펼친 모습)"
+      }
+    },
+    {
+      "title": "로고 제작 예시",
+      "desc": "200개부터 로고 박 작업 가능",
+      "images": [
         "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/data/imagesfile/_quick/2024/06/24/70add4f2d1d958d_17191999171912790581.jpg",
         "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/data/imagesfile/_quick/2024/06/24/70add4f2d1d958d_17191999224317414729.jpg",
         "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/data/imagesfile/_quick/2024/06/24/70add4f2d1d958d_17191999268732861991.jpg"
-      ],
-      "parts": {
-        "image": "https://ecimg.cafe24img.com/pg1503b58838563017/smbox2765/web/product/extra/big/20250530/9814381ad46323f5fa12f66a434ee490.jpg",
-        "text": "박스 (펼친 모습)"
-      }
+      ]
     }
-  ]
+  ],
+  "galleryNote": "1번 · 2번 안에 들어 있는 골프공 3구 맞뚜껑 박스는\n별도로 구매하셔야 합니다."
 }
