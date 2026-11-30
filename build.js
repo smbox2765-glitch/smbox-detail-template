@@ -63,7 +63,7 @@ function render(base, fontCss, pc = false) {
       <div class="smd-store-icon">${shop}</div>
       <div>
         <p class="smd-line-pill">${esc(sh.store.label)}</p>
-        <p class="smd-store-h">${sh.store.line1}<br>${sh.store.line2}</p>
+        <p class="smd-store-h"><span class="smd-nw">${sh.store.line1}</span><br><span class="smd-nw">${sh.store.line2}</span></p>
         <ul class="smd-info smd-info-lg"><li><span>주소</span><em>${esc(sh.store.address)}</em></li><li><span>전화</span><em>${nw(esc(sh.store.tel))}</em></li></ul>
       </div>
     </div>
@@ -177,7 +177,7 @@ function render(base, fontCss, pc = false) {
         <div class="smd-a"><span class="smd-qa smd-qa-a">A</span><div>
           ${f.a.map(l => `<p>${nw(l)}</p>`).join('')}
           ${f.info ? `<ul class="smd-info">${f.info.map(([k, v]) => `<li><span>${esc(k)}</span><em>${nw(esc(v))}</em></li>`).join('')}</ul>` : ''}
-          ${f.note ? `<p class="smd-sub">${nw(esc(f.note))}</p>` : ''}
+          ${f.note ? `<p class="smd-sub">${nw(br(f.note))}</p>` : ''}
         </div></div>
       </div>`).join('');
   sec('faq', `
@@ -314,6 +314,7 @@ const CSS = `
   .smd-table-opt .smd-opt span{min-width:0;padding:3px 6px;font-size:12px;word-break:keep-all}.smd-table-opt .smd-price{white-space:nowrap}
   .smd-feat{flex-direction:column;gap:20px;padding:24px}.smd-feat-img{flex:none;width:100%}
   .smd-ship-badge{font-size:18px;padding:10px 22px}.smd-ship-title{font-size:56px;gap:12px}.smd-ship-title em{margin-left:-12px}.smd-truck{width:62px;height:44px}
+  .smd-store-icon{display:none}.smd-store-h{font-size:19px !important}.smd-a .smd-info li{gap:8px}.smd-a .smd-info li em{white-space:nowrap;font-size:14px;letter-spacing:-0.02em}
   .smd-store{padding:32px 20px;gap:16px}.smd-store-icon{flex-basis:56px;height:56px}.smd-store-icon svg{width:30px;height:30px}.smd-store-h{font-size:20px}.smd-info-lg li{font-size:15px}
   .smd-factory{padding:36px 20px}.smd-factory-h{font-size:20px}.smd-cctv{font-size:16px}
   .smd-faq{padding:24px 20px}.smd-q h3{font-size:18px}.smd-a p{font-size:16px;line-height:1.8}
