@@ -25,6 +25,8 @@ const asset = (f, base) => {
 
 let RES = (u) => u; // 미리보기에서는 로컬 캐시 경로로 바꿔줌
 let PREVIEW = false;
+// 스마트스토어용: 동영상 칸 없음, 스마트스토어 Q&A, 아이콘(svg) 없음, 모바일 레이아웃 고정
+const SS = !!process.env.SMARTSTORE;
 function img(src, label, cls = '') {
   if (src) return `<img class="smd-img ${cls}" src="${esc(RES(src))}" alt="${esc(label)}">`;
   return `<div class="smd-ph ${cls}"><span>${esc(label)}</span></div>`;
@@ -45,12 +47,12 @@ function render(base, fontCss, pc = false) {
   const sec = (key, inner, cls = '') => s.push(`<section class="smd-sec ${cls}" data-sec="${key}">${inner}</section>`);
 
   // #1 상단 동영상 (있는 상품만)
-  if (p.introVideo) sec('v1', `<div class="smd-pad">${video(p.introVideo, '제품 영상', true)}</div>`, 'smd-video-sec');
+  if (p.introVideo && !SS) sec('v1', `<div class="smd-pad">${video(p.introVideo, '제품 영상', true)}</div>`, 'smd-video-sec');
 
   // 1. 공통 상단 이미지
   const sh = common.shipping;
-  const truck = `<svg class="smd-truck" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h34v26H4z"/><path d="M38 16h12l10 10v6H38z"/><circle cx="16" cy="36" r="5" fill="var(--dark)"/><circle cx="48" cy="36" r="5" fill="var(--dark)"/></svg>`;
-  const shop = `<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 18l3-9h26l3 9"/><path d="M8 18c0 3 2.5 5 5.3 5s5.4-2 5.4-5c0 3 2.5 5 5.3 5s5.3-2 5.3-5c0 3 2.6 5 5.4 5S40 21 40 18"/><path d="M11 23v15h26V23"/><path d="M20 38v-8h8v8"/></svg>`;
+  const truck = SS ? '' : `<svg class="smd-truck" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h34v26H4z"/><path d="M38 16h12l10 10v6H38z"/><circle cx="16" cy="36" r="5" fill="var(--dark)"/><circle cx="48" cy="36" r="5" fill="var(--dark)"/></svg>`;
+  const shop = SS ? '<span style="font-size:28px;line-height:1">🏬</span>' : `<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 18l3-9h26l3 9"/><path d="M8 18c0 3 2.5 5 5.3 5s5.4-2 5.4-5c0 3 2.5 5 5.3 5s5.3-2 5.3-5c0 3 2.6 5 5.4 5S40 21 40 18"/><path d="M11 23v15h26V23"/><path d="M20 38v-8h8v8"/></svg>`;
   sec('top', `
     <div class="smd-ship">
       <div class="smd-ship-circle"></div>
@@ -169,7 +171,7 @@ function render(base, fontCss, pc = false) {
   }
 
   // 6. 자주 묻는 질문
-  const faq = common.faq.map((f, i) => `
+  const faq = (SS && common.smartstoreFaq ? common.smartstoreFaq : common.faq).map((f, i) => `
       <div class="smd-card smd-faq">
         <div class="smd-q"><span class="smd-qa">Q</span><h3>${esc(f.q)}</h3></div>
         <div class="smd-a"><span class="smd-qa smd-qa-a">A</span><div>
@@ -190,7 +192,7 @@ function render(base, fontCss, pc = false) {
   sec('bottom', `<img class="smd-full" src="${asset(common.bottomImage, base)}" alt="신명패키지 매장 안내">`, 'smd-flush');
 
   // #2 접는 방법 동영상 (있는 상품만)
-  if (p.foldVideo) sec('v2', `<div class="smd-pad"><p class="smd-eyebrow smd-center">HOW TO FOLD</p><h2 class="smd-h2 smd-center">접는 방법</h2>${video(p.foldVideo, '접는 방법')}</div>`, 'smd-video-sec');
+  if (p.foldVideo && !SS) sec('v2', `<div class="smd-pad"><p class="smd-eyebrow smd-center">HOW TO FOLD</p><h2 class="smd-h2 smd-center">접는 방법</h2>${video(p.foldVideo, '접는 방법')}</div>`, 'smd-video-sec');
 
   const pcw = common.cafe24PcWidth || 0;
   const wrap = pc && pcw ? `<div class="smd smd-pc" style="--pcz:${(pcw / 860).toFixed(4)}">` : '<div class="smd">';
@@ -344,6 +346,13 @@ const PC_CSS = `
 
 // 카페24용: 웹폰트는 CDN, 공통 이미지는 cafe24Images 주소
 const cdnFont = `@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');`;
+if (SS) {
+  // 모바일 규칙(@media max-width:600px)을 항상 적용한 CSS. tools/smartstore_inline.js가 태그마다 style로 옮김
+  const i = CSS.indexOf('@media (max-width:600px){');
+  const ssCss = CSS.slice(0, i) + CSS.slice(i + '@media (max-width:600px){'.length).replace(/}\s*$/, '');
+  fs.writeFileSync(path.join(OUT, 'smartstore-raw.html'), `<style>${ssCss}</style>\n${render(common.assetBaseUrl, '').replace(/^<style>[\s\S]*?<\/style>\n/, '')}`);
+  console.log('smartstore-raw.html 생성: ' + OUT); process.exit(0);
+}
 fs.writeFileSync(path.join(OUT, 'cafe24.html'), render(common.assetBaseUrl, cdnFont, true));
 if (process.env.HTML_ONLY) { console.log('cafe24.html 생성: ' + OUT); process.exit(0); }
 
