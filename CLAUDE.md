@@ -84,3 +84,6 @@
 - 방법: 스마트에디터 ONE을 유지합니다 (API로 올리면 HTML 방식으로 바뀌어 모바일에서 '원본보기'가 나오고 기존 영상이 빠지므로). 사용자가 스마트스토어센터에서 직접 편집합니다
 - 자료 만들기: `SMARTSTORE=1 node build.js products/<번호>.json` → `node tools/smartstore_pack.js <번호>` → `out/<번호>/smartstore/NN.jpg`(모바일 레이아웃을 2배로 찍은 가로 860px, 긴 섹션은 여백에서 나눔) + `텍스트.txt`(검색용 문구, 가격 제외)
 - 편집 순서: 기존 상세설명의 영상 칸만 남기고 나머지를 지움 → NN.jpg를 순서대로 넣음 → 텍스트.txt를 텍스트 칸으로 넣음 → 영상 칸을 맨 아래로
+- 최종 방식: 동영상 없는 상품은 `tools/naver_upload.py`로 API 업로드(네이버에 올린 이미지 + 요약 텍스트만 넣어 모바일 '정상 노출' 조건을 맞춤), 동영상 있는 상품은 사용자가 스마트에디터 ONE에서 직접 편집
+- 네이버 API는 등록된 호출 IP(사무실 114.202.2.150)에서만 됩니다. 클라우드 작업 공간은 IP가 계속 바뀌어 쓸 수 없으니 사무실 컴퓨터에서 실행합니다
+- 순서: `pip install bcrypt` → 저장소 맨 위에 `naver.env`(NAVER_CLIENT_ID, NAVER_CLIENT_SECRET, 커밋 안 됨) → `token` → `backup all` → `videos` → 한 상품 `upload`로 시험 → 모바일 확인 → `upload <자료폴더> all`
