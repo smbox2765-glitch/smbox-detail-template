@@ -17,30 +17,29 @@ const localFont = [['Regular', 400], ['Medium', 500], ['SemiBold', 600], ['Bold'
 const strip = (h = '') => String(h).replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 function text(p) {
-  const L = [];
-  L.push(`[${p.name}]`);
-  if (p.tagline) L.push(p.tagline);
-  L.push('');
-  L.push('■ 사이즈 (가로×세로×높이, mm) / 주문 단위');
+  // 손님에게도 보이는 짧은 요약 (상품명·사이즈·수량·가격·사용처)
+  const L = ['[상품 정보 요약]', `상품명: ${strip(p.name)}`];
+  const one = p.options.length === 1;
+  L.push(one ? '사이즈 · 수량 · 가격' : '옵션별 사이즈 · 수량 · 가격');
   for (const o of p.options) {
-    let s = `- ${o.label}: ${o.size}`;
+    let s = `- ${one ? '' : strip(o.label) + ': '}${o.size}${/[a-z]/i.test(o.size) ? '' : 'mm'}`;
     if (o.inner) s += ` (내경 ${o.inner})`;
     if (o.fold) s += ` (꺾이기 전 ${o.fold})`;
-    s += ` / ${o.unit}`;
+    s += ` / ${o.unit} ${o.price}`;
+    if (o.unitPrice && o.unitPrice !== '-') s += ` (개당 ${o.unitPrice})`;
     L.push(s);
   }
-  if (p.usage) {
-    L.push('');
-    L.push(`■ ${strip(p.usage.place)}에서 ${strip(p.usage.how)} 사용돼요`);
-    if (p.usage.desc) L.push(strip(p.usage.desc.replace(/\n/g, ' ')));
-  }
-  L.push('');
-  L.push('■ 제품 특징');
-  for (const f of p.features) L.push(`- ${strip(f.title)}: ${strip(String(f.desc).replace(/\n/g, ' '))}`);
-  if (p.galleryNote) { L.push(''); L.push(`※ ${strip(p.galleryNote.replace(/\n/g, ' '))}`); }
-  L.push('');
-  L.push(`■ ${common.shipping.badge} 당일 발송 · 신명종합박스 파주공장 출고`);
+  if (p.usage) L.push(`사용처: ${strip(p.usage.place)} / ${strip(p.usage.how).replace(/으로$|로$/, '')}`);
+  if (p.galleryNote) L.push(`※ ${strip(p.galleryNote.replace(/\n/g, ' '))}`);
   return L.join('\n') + '\n';
+}
+
+if (process.env.TEXT_ONLY) {
+  for (const no of process.argv.slice(2)) {
+    const p = JSON.parse(fs.readFileSync(path.join(ROOT, 'products', `${no}.json`), 'utf8'));
+    fs.writeFileSync(path.join(ROOT, 'out', no, 'smartstore', '텍스트.txt'), text(p));
+  }
+  process.exit(0);
 }
 
 (async () => {
