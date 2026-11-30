@@ -267,7 +267,7 @@ const CSS = `
 .smd-ship-title{position:relative;display:flex;align-items:center;justify-content:center;gap:22px;margin-top:22px;font-size:104px;font-weight:900;line-height:1.1;letter-spacing:-0.04em;color:#FFF8EE}
 .smd-ship-title em{font-style:normal;color:#E8A27E;margin-left:-22px}
 .smd-truck{width:116px;height:80px;color:#E8A27E;flex:0 0 auto}
-.smd-store{display:flex;gap:28px;align-items:center;background:var(--soft);padding:48px 56px}
+.smd-store{display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center;background:var(--soft);padding:48px 56px}.smd-store .smd-info{display:inline-flex;align-items:flex-start;text-align:left}.smd-store-icon{width:92px}
 .smd-store-icon{flex:0 0 92px;height:92px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center}
 .smd-store-icon svg{width:50px;height:50px}
 .smd-line-pill{display:inline-block;padding:4px 16px;border:2px solid var(--accent);border-radius:999px;color:var(--accent);font-size:16px;font-weight:700;background:var(--card)}
