@@ -78,7 +78,7 @@ function render(base, fontCss, pc = false) {
   sec('hero', `
     <div class="smd-pad">
       <p class="smd-eyebrow">PRODUCT</p>
-      <h1 class="smd-title">${br(p.name)}</h1>
+      <h1 class="smd-title">${br(p.name).replace(/([A-Za-z]+\d*-\d+[A-Za-z]?)/g, '<span class="smd-nw">$1</span>')}</h1>
       ${p.tagline ? `<p class="smd-tagline">${br(p.tagline)}</p>` : ''}
       <div class="smd-hero">${img(p.heroImage, '대표 이미지', 'smd-hero-img')}</div>
     </div>`);
